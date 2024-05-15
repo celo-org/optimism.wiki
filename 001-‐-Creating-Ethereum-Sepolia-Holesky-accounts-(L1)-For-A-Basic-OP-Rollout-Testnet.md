@@ -118,4 +118,6 @@ Private key: <P_KEY>
 
 ## Akeyless Permissions
 
-Lorem ipsum...
+Permissions for a cluster to access secrets from Akeyless is controlled through the [celo-org/akeyless](https://github.com/celo-org/akeyless) repository.
+
+For a cluster to have access to secrets, the path to those secrets has to be included in the `kubernetes_clusters_and_paths` variable, in the corresponding `"<PROJECT_ID>_<CLUSTER_NAME>_<CLUSTER_LOCATION>:external-secrets"` list. For example, [this line](https://github.com/celo-org/akeyless/blob/a4fe0349c367c69dd81302bc3bbd45b6dcb8ab35/terraform-config/access-roles/terraform.tfvars#L181C5-L181C69) gives access to `alfajores` cluster to secrets at path `"/static-secrets/devops-circle/alfajores/op-testnet-alfajores/*"`
